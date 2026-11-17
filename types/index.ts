@@ -77,6 +77,7 @@ export type ProductTone =
   | "Kensington"
   | "Florence 7.5"
   | "Madrid"
+  | "Berlin"
   ;
 
 // ─── Project / Gallery ───────────────────────────────────────────────────────
