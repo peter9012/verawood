@@ -7,6 +7,7 @@ import { PRODUCTS } from "@/lib/data/products";
 import { SITE_URL, OG_IMAGE } from "@/lib/siteConfig";
 import type { Product } from "@/types";
 import styles from "./design-studio.module.css";
+import PatternDiagram, { type PatternKind } from "./PatternDiagram";
 
 export const metadata: Metadata = {
   title: "Design Studio",
@@ -36,7 +37,7 @@ function flatPhoto(product: Product): string | undefined {
 }
 
 const DETAILS: { title: string; body: React.ReactNode }[] = [
-  { title: "Species", body: "White oak" },
+  { title: "Species", body: "Japanese White Oak, European White Oak, Japanese Ash, Japanese Cedar, Walnut, Hickory, Hinoki, Heart Maple, Birch and Teak" },
   {
     title: "Construction",
     body: "Engineered, with a 4mm white oak wear layer for dimensional stability through the seasons.",
@@ -73,6 +74,37 @@ const DETAILS: { title: string; body: React.ReactNode }[] = [
   {
     title: "Format",
     body: "Classic Plank for understated elegance. Herringbone for architectural distinction.",
+  },
+];
+
+const PATTERNS: { title: string; variants: { kind: PatternKind; label: string }[] }[] = [
+  {
+    title: "Plank",
+    variants: [
+      { kind: "plank-regular", label: "Regular Pattern" },
+      { kind: "plank-antique", label: "Antique Pattern" },
+    ],
+  },
+  {
+    title: "Herringbone",
+    variants: [
+      { kind: "herringbone-regular", label: "Regular Pattern" },
+      { kind: "herringbone-double", label: "Double Pattern" },
+    ],
+  },
+  {
+    title: "Square",
+    variants: [
+      { kind: "square-regular", label: "Regular Pattern" },
+      { kind: "square-plank", label: "Plank Pattern" },
+    ],
+  },
+  {
+    title: "Mix Match",
+    variants: [
+      { kind: "mix-herringbone-square", label: "Herringbone + Square" },
+      { kind: "mix-plank-herringbone", label: "Plank + Herringbone" },
+    ],
   },
 ];
 
@@ -152,6 +184,36 @@ export default function DesignStudioPage() {
             *Width and grade are set by collection. See each collection page for its exact
             specifications.
           </p>
+        </section>
+
+        {/* Patterns */}
+        <section className={styles.section} aria-labelledby="patterns-heading">
+          <p className="eyebrow no-rule">Installation Patterns</p>
+          <h2 id="patterns-heading" className={`display ${styles.h2}`}>
+            Choose your <em>pattern.</em>
+          </h2>
+          <div className={styles.patterns}>
+            {PATTERNS.map(({ title, variants }) => (
+              <div key={title} className={styles.patternGroup}>
+                <h3 className={styles.patternTitle}>{title}</h3>
+                <ul className={styles.patternList}>
+                  {variants.map(({ kind, label }, i) => (
+                    <li key={kind} className={styles.pattern}>
+                      <div className={styles.patternMedia}>
+                        <PatternDiagram kind={kind} label={`${title}, ${label}`} />
+                      </div>
+                      <p className={styles.patternLabel}>
+                        <span className={styles.patternBadge} aria-hidden="true">
+                          {String.fromCharCode(65 + i)}
+                        </span>
+                        {label}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* Work with us */}
