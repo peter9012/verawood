@@ -7,10 +7,16 @@ import { usePathname } from "next/navigation";
 import { NAV_LINKS } from "@/lib/data/nav";
 
 export default function Navbar() {
-  const [solid, setSolid] = useState(true);
+  // Which page the hero observation belongs to, and whether the header is over that hero
+  const [heroState, setHeroState] = useState({ path: "", overHero: false });
   const [navOpen, setNavOpen] = useState(false);
   const pathname = usePathname();
   const mastheadRef = useRef<HTMLElement>(null);
+
+  // Solid unless the current page has a hero that is still under the header.
+  // Pages without a hero never update heroState, so they stay solid even after
+  // client-side navigation from a page whose hero was in view.
+  const solid = !(heroState.path === pathname && heroState.overHero);
 
   // Become solid when the hero/page-hero scrolls out of view
   useEffect(() => {
@@ -18,7 +24,7 @@ export default function Navbar() {
     if (!hero) return;
 
     const io = new IntersectionObserver(
-      ([entry]) => setSolid(!entry.isIntersecting),
+      ([entry]) => setHeroState({ path: pathname, overHero: entry.isIntersecting }),
       { rootMargin: "-72px 0px 0px 0px", threshold: 0 }
     );
     io.observe(hero);

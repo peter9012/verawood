@@ -5,6 +5,7 @@ export interface NavItem {
 
 export const NAV_LINKS: NavItem[] = [
   { label: "Collections", href: "/products" },
+  { label: "Design Studio", href: "/design-studio" },
   { label: "Projects", href: "/gallery" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
