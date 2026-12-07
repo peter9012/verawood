@@ -447,6 +447,11 @@ body.nav-open { overflow: hidden; }
 .page-hero__inner .eyebrow::before { background: rgba(244,241,236,0.65); }
 .page-hero h1 { font-family: var(--font-display); font-weight: var(--disp-weight); letter-spacing: var(--disp-track); line-height: 1.02; font-size: clamp(40px, 6vw, 84px); max-width: 18ch; text-wrap: balance; }
 .page-hero .lede { color: rgba(244,241,236,0.86); margin-top: clamp(18px, 2vw, 26px); max-width: 46ch; }
+.page-hero--center { min-height: 640px; align-items: center; padding-top: clamp(96px, 9vw, 120px); }
+.page-hero--center .page-hero__inner { padding-bottom: 40px; }
+.page-hero--center .media { object-position: center 45%; }
+.page-hero--center h1 { font-size: clamp(40px, 4.4vw, 64px); line-height: 1.04; max-width: 560px; }
+@media (min-width: 900px) { .page-hero--center h1 { max-width: min(560px, 42vw); } }
 @media (max-width: 600px) {
   .page-hero { min-height: 38vh; }
   .page-hero .media-placeholder { justify-content: flex-start; padding-top: clamp(100px, 14vh, 140px); }
@@ -922,6 +927,11 @@ body.lightbox-open { overflow: hidden; }
 .cta .btn--solid:hover { background: transparent; color: var(--paper); border-color: rgba(244,241,236,0.6); }
 .cta .btn:not(.btn--solid) { border-color: rgba(244,241,236,0.6); color: var(--paper); }
 .cta .btn:not(.btn--solid):hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+/* Paired CTA buttons (Wall Panels): equal size; colors and hovers match the default .cta buttons (Products page) */
+.cta.cta--pair .cta__actions { display: inline-grid; grid-template-columns: repeat(2, 240px); gap: 16px; }
+.cta.cta--pair .btn { box-sizing: border-box; width: 100%; min-height: 54px; justify-content: center; padding: 17px 20px; white-space: nowrap; }
+@media (max-width: 560px) { .cta.cta--pair .cta__actions { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 300px; } }
+@media (prefers-reduced-motion: reduce) { .cta.cta--pair .btn { transition: none; } }
 
 /* -----------------------------------------------------------------------
    Footer
