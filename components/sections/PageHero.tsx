@@ -2,9 +2,9 @@ import Image from "next/image";
 import type { PageHeroProps } from "@/types";
 import MediaPlaceholder from "@/components/ui/MediaPlaceholder";
 
-export default function PageHero({ eyebrow, title, lede, imagePlaceholder, image, imageAlt, video }: PageHeroProps) {
+export default function PageHero({ eyebrow, title, lede, imagePlaceholder, image, imageAlt, video, align = "bottom" }: PageHeroProps) {
   return (
-    <section className="page-hero" aria-label={title}>
+    <section className={align === "center" ? "page-hero page-hero--center" : "page-hero"} aria-label={title}>
       {video ? (
         <video className="media" src={video} autoPlay muted loop playsInline />
       ) : image ? (

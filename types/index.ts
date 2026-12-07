@@ -156,6 +156,8 @@ export interface PageHeroProps {
   imageAlt?: string;
   /** Public path to a video file — takes priority over image/imagePlaceholder when set */
   video?: string;
+  /** "bottom" (default) sits the text at the foot of the hero; "center" centres it vertically on the left */
+  align?: "bottom" | "center";
 }
 
 // ─── Certification ───────────────────────────────────────────────────────────
